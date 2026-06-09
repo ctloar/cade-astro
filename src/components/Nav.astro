@@ -1,0 +1,45 @@
+---
+const NAV_ITEMS = [
+  { idx: '01', label: 'About',   href: '#about'   },
+  { idx: '02', label: 'Writing', href: '#writing' },
+  { idx: '03', label: 'Work',    href: '#work'    },
+  { idx: '04', label: 'Reading', href: '#reading' },
+  { idx: '05', label: 'CV',      href: '#cv'      },
+  { idx: '06', label: 'Contact', href: '#contact' },
+];
+---
+
+<nav class="nav">
+  <div class="shell-wide nav-inner">
+    <a href="#top" class="nav-mark" aria-label="Cade Loar — home">Cade Loar</a>
+    <div class="nav-links">
+      {NAV_ITEMS.map(({ idx, label, href }) => (
+        <a href={href}>
+          <span class="idx">{idx}</span>{label}
+        </a>
+      ))}
+      <button class="theme-tog" id="theme-tog" aria-label="Toggle colour mode">
+        <!-- sun: shown when dark -->
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+          <circle cx="12" cy="12" r="4" />
+          <path stroke-linecap="round"
+                d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1" />
+        </svg>
+        <!-- moon: shown when light -->
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M20.5 14.5A8 8 0 0 1 9.5 3.5a8 8 0 1 0 11 11Z" />
+        </svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<script>
+  const btn = document.getElementById('theme-tog');
+  btn?.addEventListener('click', () => {
+    const html = document.documentElement;
+    const next = html.dataset.mode === 'dark' ? 'light' : 'dark';
+    html.dataset.mode = next;
+    try { localStorage.setItem('color-mode', next); } catch (_) {}
+  });
+</script>

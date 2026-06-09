@@ -1,0 +1,49 @@
+---
+import type { TAGLINES } from '../lib/content';
+interface Props { taglines: string[] }
+const { taglines } = Astro.props;
+---
+
+<header id="top" class="hero">
+  <div class="shell">
+    <div class="hero-eyebrow">
+      <span class="pulse" aria-hidden="true"></span>
+      <span class="eyebrow">Available for new work · summer '26</span>
+    </div>
+    <h1>
+      Cade Loar.<span class="line2"><em>Product engineer</em></span>
+    </h1>
+    <p class="hero-sub">
+      <span id="typewriter-text"></span><span class="caret" aria-hidden="true"></span>
+    </p>
+    <div class="hero-meta">
+      <div><div class="k">Based in</div><div class="v">Brooklyn, NY</div></div>
+      <div><div class="k">Working on</div><div class="v">Stealth fintech</div></div>
+      <div><div class="k">Open to</div><div class="v">Conversations · projects</div></div>
+    </div>
+  </div>
+</header>
+
+<script define:vars={{ taglines }}>
+  const el = document.getElementById('typewriter-text');
+  if (el) {
+    let phraseIdx = 0, text = '', deleting = false;
+    const SPEED = 38, HOLD = 1800;
+
+    function tick() {
+      const cur = taglines[phraseIdx % taglines.length];
+      if (!deleting && text === cur) {
+        setTimeout(() => { deleting = true; tick(); }, HOLD);
+        return;
+      }
+      if (deleting && text === '') {
+        deleting = false;
+        phraseIdx = (phraseIdx + 1) % taglines.length;
+      }
+      text = deleting ? text.slice(0, -1) : cur.slice(0, text.length + 1);
+      el.textContent = text;
+      setTimeout(tick, deleting ? SPEED / 1.8 : SPEED);
+    }
+    tick();
+  }
+</script>

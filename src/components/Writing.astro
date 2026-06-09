@@ -1,0 +1,40 @@
+---
+import { ESSAYS } from '../lib/content';
+---
+
+<section id="writing" class="sec">
+  <div class="shell">
+    <div class="sec-head">
+      <div class="num">II.</div>
+      <h2 class="title">Writing.</h2>
+    </div>
+    <div class="sec-body">
+      <div class="spacer"></div>
+      <div id="essays">
+        {ESSAYS.map((e, i) => (
+          <div class="post" data-open="0" data-idx={i}>
+            <div class="date">{e.date}</div>
+            <div class="title-row">
+              <div class="pt">{e.title}</div>
+              <div class="pe">{e.excerpt}</div>
+              {e.body && <div class="post-body" set:html={e.body} />}
+            </div>
+            <div style="display:flex;gap:14px;align-items:baseline">
+              <span class="read">{e.read}</span>
+              <span class="arrow" aria-hidden="true">↗</span>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll('#essays .post').forEach(post => {
+    post.addEventListener('click', () => {
+      const isOpen = (post as HTMLElement).dataset.open === '1';
+      (post as HTMLElement).dataset.open = isOpen ? '0' : '1';
+    });
+  });
+</script>

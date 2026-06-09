@@ -1,0 +1,41 @@
+---
+import { CV_DATA } from '../lib/content';
+---
+
+<section id="cv" class="sec">
+  <div class="shell">
+    <div class="sec-head">
+      <div class="num">V.</div>
+      <h2 class="title">CV.</h2>
+    </div>
+    <div class="sec-body">
+      <div class="spacer"></div>
+      <div>
+        {CV_DATA.map(r => (
+          <div class="cv-row">
+            <div class="cv-period">{r.period}</div>
+            <div>
+              <div class="cv-title">{r.title}</div>
+              <div class="cv-org">
+                {r.link ? (
+                  <a href={r.link} target="_blank" rel="noopener noreferrer">{r.org}</a>
+                ) : (
+                  r.org
+                )}
+                {r.location && <span class="cv-loc"> · {r.location}</span>}
+              </div>
+              {r.notes && (
+                <ul class="cv-notes">
+                  {r.notes.map(n => <li>{n}</li>)}
+                </ul>
+              )}
+            </div>
+          </div>
+        ))}
+        <a class="cv-download" href="/cv.pdf">
+          <span>Download PDF</span><span aria-hidden="true">↓</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

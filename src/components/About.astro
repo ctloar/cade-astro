@@ -1,0 +1,19 @@
+---
+interface Props { paragraphs: string[] }
+const { paragraphs } = Astro.props;
+---
+
+<section id="about" class="sec">
+  <div class="shell">
+    <div class="sec-head">
+      <div class="num">I.</div>
+      <h2 class="title">About.</h2>
+    </div>
+    <div class="sec-body">
+      <div class="spacer"></div>
+      <div class="measure stack-md" style="font-size:18px;color:var(--ink-2)">
+        {paragraphs.map(p => <p style="margin:0">{p}</p>)}
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,42 @@
+---
+import { READING } from '../lib/content';
+---
+
+<section id="reading" class="sec">
+  <div class="shell">
+    <div class="sec-head">
+      <div class="num">IV.</div>
+      <h2 class="title">Reading.</h2>
+    </div>
+    <div class="sec-body">
+      <div class="spacer"></div>
+      <div class="reading-grid">
+        <div class="reading-col">
+          <h3>Currently reading</h3>
+          {READING.now.map(b => (
+            <div class="book">
+              <div>
+                <div class="bt">{b.t}</div>
+                <div class="ba">{b.a}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+        <div class="reading-col">
+          <h3>Recently finished</h3>
+          {READING.recent.map(b => (
+            <div class="book">
+              <div>
+                <div class="bt">{b.t}</div>
+                <div class="ba">{b.a}</div>
+              </div>
+              <span class="stars" aria-label={`${b.rating} out of 5`}>
+                {'★'.repeat(b.rating)}<span class="dim">{'★'.repeat(5 - b.rating)}</span>
+              </span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

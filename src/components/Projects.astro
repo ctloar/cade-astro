@@ -1,0 +1,92 @@
+---
+import { PROJECTS } from '../lib/content';
+
+function thumbParams(id: string) {
+  const seed  = id.charCodeAt(0) + id.charCodeAt(1);
+  const angle = (seed * 17) % 90;
+  const gap   = 6 + (seed % 4) * 2;
+  return { angle, gap, pid: `stripe-${id}` };
+}
+
+const LINK_LABELS: Record<string, string> = {
+  github: 'GitHub', youtube: 'Demo', article: 'Article',
+  pdf: 'PDF', site: 'Live', post: 'Post',
+};
+---
+
+<section id="work" class="sec">
+  <div class="shell">
+    <div class="sec-head">
+      <div class="num">III.</div>
+      <h2 class="title">Selected work.</h2>
+    </div>
+    <div class="sec-body">
+      <div class="spacer"></div>
+      <div class="projects">
+        {PROJECTS.map(p => {
+          const { angle, gap, pid } = thumbParams(p.id);
+          return (
+            <article class="proj" data-open="0" data-id={p.id}>
+              <div class="proj-thumb" aria-hidden="true">
+                <svg width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+                  <defs>
+                    <pattern id={pid} patternUnits="userSpaceOnUse"
+                             width={gap} height={gap}
+                             patternTransform={`rotate(${angle})`}>
+                      <line x1="0" y1="0" x2="0" y2={gap}
+                            stroke="var(--ink)" stroke-width="0.5" opacity=".18" />
+                    </pattern>
+                  </defs>
+                  <rect width="100%" height="100%" fill={`url(#${pid})`} />
+                </svg>
+                <span class="ph-n">{p.n}</span>
+                <span class="ph-label">[ {p.name} preview ]</span>
+              </div>
+              <div class="proj-body">
+                <div class="proj-head">
+                  <div class="proj-name">{p.name}</div>
+                  <div class="proj-year">{p.year}</div>
+                </div>
+                <div class="proj-kind">{p.kind}</div>
+                <p class="proj-blurb">{p.blurb}</p>
+                <div class="proj-meta">
+                  {p.stack.map(s => <span class="chip">{s}</span>)}
+                </div>
+                <div class="proj-role">
+                  <div><b>Role</b><br />{p.role}</div>
+                </div>
+                <div class="proj-detail">
+                  <p>{p.detail}</p>
+                  {p.links && p.links.length > 0 && (
+                    <div class="proj-links">
+                      {p.links.map(l => (
+                        <a
+                          href={l.url}
+                          class="proj-link"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onclick="event.stopPropagation()"
+                        >
+                          {LINK_LABELS[l.type] ?? l.type} ↗
+                        </a>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll('.proj').forEach(proj => {
+    proj.addEventListener('click', () => {
+      const isOpen = (proj as HTMLElement).dataset.open === '1';
+      (proj as HTMLElement).dataset.open = isOpen ? '0' : '1';
+    });
+  });
+</script>
