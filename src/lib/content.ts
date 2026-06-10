@@ -1,14 +1,14 @@
 export const TAGLINES = [
   'exploring the intersection of business and technology.',
-  'building tools that make small teams feel large.',
-  'shipping product, sketching balance sheets.',
-  'writing software, reading 10-Ks.',
+  'a 0→1 builder, from design to production.',
+  'engineering, product, design, and AI workflows.',
+  'turning business goals into intuitive products.',
 ];
 
 export const ABOUT = [
-  "I'm a product engineer who sits between the spreadsheet and the codebase. I started in finance, taught myself to build, and now spend my days turning operator problems into software that ships.",
-  "My favorite work happens at the seams — where a workflow that someone manages in a Notion doc and three Slack threads quietly becomes a product. I care about taste, speed, and the kind of detail you only notice when it's missing.",
-  "Currently based in New York. Open to interesting conversations about fintech, internal tools, and anything where a thoughtful interface beats a heavier process.",
+  "I'm a 0→1 builder who works where engineering, product, and design meet, turning business goals into intuitive, impactful products. With a Master's and Bachelor's in Information Systems Management from BYU, I pair technical depth with product strategy and UX.",
+  "Over three years I've shipped scalable, user-focused solutions across AWS and GCP and full-stack web and mobile, on teams from startups to enterprise. Along the way I've automated workflows that unlocked an estimated $1M in ARR, improved platform performance by 11–23%, and lifted user engagement 30% with AI-driven features.",
+  "I'm currently a Product Engineer at Contatta in the Greater Phoenix Area, using AI-assisted tools to move quickly from design to production. Let's connect if you're building products that put users first.",
 ];
 
 export const ESSAYS = [
@@ -109,63 +109,99 @@ export const PROJECTS = [
 
 export const READING = {
   now: [
-    { t: 'Working', a: 'Robert A. Caro' },
-    { t: 'The Power Broker', a: 'Robert A. Caro' },
+    { t: '1776', a: 'David McCullough' },
+    { t: 'Make Something Wonderful', a: 'Steve Jobs' },
   ],
   recent: [
-    { t: 'The Most Important Thing', a: 'Howard Marks', rating: 5 },
-    { t: 'How to Live', a: 'Sarah Bakewell', rating: 5 },
-    { t: 'Skunk Works', a: 'Ben Rich', rating: 4 },
-    { t: 'Working in Public', a: 'Nadia Eghbal', rating: 5 },
-    { t: 'The Information', a: 'James Gleick', rating: 4 },
-    { t: 'Seeing Like a State', a: 'James C. Scott', rating: 5 },
-    { t: 'A Pattern Language', a: 'Christopher Alexander', rating: 5 },
-    { t: 'The Soul of a New Machine', a: 'Tracy Kidder', rating: 4 },
-  ],
+    { t: 'Shoe Dog', a: 'Phil Knight' },
+    { t: 'The Happiness Advantage', a: 'Shawn Achor' },
+    { t: 'The Count of Monte Cristo', a: 'Alexandre Dumas' },
+    { t: 'Unbroken', a: 'Laura Hillenbrand' },
+  ] as Array<{ t: string; a: string; rating?: number }>,
 };
 
 export const CV_DATA = [
   {
     period: 'Sep 2025 —',
-    title: 'Full Stack Software Engineer',
+    title: 'Product Engineer',
     org: 'Contatta',
     location: 'Scottsdale, AZ',
     link: 'https://contatta.com',
+    notes: [
+      'Leading 0→1 product engineering with AI-assisted tools (Claude Code, Cursor) to move from design to production.',
+      'Shipping user-focused features across product, UX/UI, and engineering.',
+    ],
   },
   {
     period: 'Jan 2025 — Jul 2025',
     title: 'Software Engineer',
-    org: 'STAX.AI',
+    org: 'Stax.ai',
     location: 'Scottsdale, AZ',
     link: 'https://stax.ai',
+    notes: [
+      'Architected secure financial workflows and API integrations that automated complex regulatory requirements.',
+    ],
   },
   {
     period: 'Jun 2024 — Oct 2024',
-    title: 'Full Stack Software Engineer',
-    org: 'Affinitiv, Inc',
+    title: 'Software Engineer',
+    org: 'Affinitiv',
     location: 'Remote (Provo, UT)',
     link: 'https://affinitiv.com',
+    notes: [
+      'Modularized the Angular codebase to increase rendering speeds by 11%.',
+      'Automated build and deploy with GitHub Actions for a 23% efficiency gain.',
+    ],
   },
   {
-    period: 'Feb 2024 — Aug 2024',
+    period: 'Feb 2024 — Sep 2024',
     title: 'Founding Software Engineer',
     org: 'EYARC Experience',
     location: 'Provo, UT',
     link: 'https://experience.eyarc.site',
+    notes: [
+      '0→1 global learning platform (React, Next.js, Django) projected to scale to 100,000+ students.',
+      'Owned the full lifecycle — Figma UX, Supabase architecture, AWS deployment.',
+    ],
   },
   {
     period: 'Apr 2022 — Feb 2024',
-    title: 'Full Stack Software Developer',
+    title: 'Full Stack Developer',
     org: 'The Church of Jesus Christ of Latter-day Saints',
     location: 'Provo, UT',
     link: 'https://churchofjesuschrist.org',
+    notes: [
+      'Built group and content-sharing features for 54,000+ users (Angular, AWS).',
+      'Led a chatbot prompt generator that boosted engagement 30%.',
+    ],
+  },
+  {
+    period: 'Jan 2022 — Aug 2022',
+    title: 'Product Engineer',
+    org: 'invent.me',
+    location: 'Provo, UT',
+    notes: [
+      'Designed and prototyped an app pitched to the CEO of Angel Studios to seek project funding.',
+    ],
+  },
+  {
+    period: 'Aug 2023 — Dec 2024',
+    title: 'M.S., Management Information Systems',
+    org: 'BYU Marriott School of Business',
+    location: 'Provo, UT',
+  },
+  {
+    period: 'Aug 2020 — Dec 2023',
+    title: 'B.S., Information Systems',
+    org: 'BYU Marriott School of Business',
+    location: 'Provo, UT',
   },
 ];
 
 export const CONTACT = {
-  email: 'cade@cadeloar.com',
+  email: 'cade.loar@gmail.com',
   socials: [
-    { label: 'GitHub',   handle: '@ctloar',     href: 'https://github.com/ctloar' },
+    { label: 'GitHub', handle: '@ctloar', href: 'https://github.com/ctloar' },
     { label: 'LinkedIn', handle: 'in/cadeloar', href: 'https://www.linkedin.com/in/cadeloar/' },
   ],
 };

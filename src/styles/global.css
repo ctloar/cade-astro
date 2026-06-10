@@ -217,9 +217,12 @@ html[data-mode="dark"]  .icon-moon { display: none; }
 
 .hero-sub {
   margin-top: clamp(28px, 4vh, 48px);
-  font-family: var(--font-mono); font-size: 14px;
-  color: var(--ink-2); max-width: 38ch;
+  font-family: var(--font-mono);
+  /* shrink on narrow viewports so the longest tagline stays on one line */
+  font-size: clamp(9px, 2.55vw, 14px);
+  color: var(--ink-2);
   line-height: 1.5; min-height: 1.5em;
+  white-space: nowrap;
 }
 
 .hero-meta {
@@ -236,7 +239,7 @@ html[data-mode="dark"]  .icon-moon { display: none; }
 .hero-meta .v { font-family: var(--font-mono); font-size: 13px; color: var(--ink); }
 
 /* typewriter */
-.typewriter .caret {
+.hero-sub .caret {
   display: inline-block;
   width: 0.5ch; height: 0.95em;
   background: var(--accent);
