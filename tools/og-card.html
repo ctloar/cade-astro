@@ -1,0 +1,113 @@
+<!doctype html>
+<!--
+  Source for public/og.png (the Open Graph / Twitter share card).
+  Regenerate after editing:  npm run og
+  Colours here are the literal values of the dark-theme tokens in
+  src/styles/global.css — keep them in sync by hand.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600&display=block"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #0b0d11;
+        --ink: #d6dae0;
+        --ink-2: #a6acb5;
+        --muted: #6e747d;
+        --accent: #6eca73;
+        --rule: rgba(214, 218, 224, 0.14);
+      }
+      * { box-sizing: border-box; margin: 0; }
+      html, body { width: 1200px; height: 630px; }
+      body {
+        background: var(--bg);
+        color: var(--ink);
+        font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
+        -webkit-font-smoothing: antialiased;
+        position: relative;
+        overflow: hidden;
+      }
+
+      /* hairline texture, echoing the project thumbnails on the site */
+      body::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background-image: repeating-linear-gradient(
+          58deg,
+          rgba(214, 218, 224, 0.14) 0 1px,
+          transparent 1px 9px
+        );
+        opacity: 0.5;
+      }
+
+      .card {
+        position: relative;
+        height: 100%;
+        padding: 78px 84px 70px;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .prompt {
+        font-size: 21px;
+        letter-spacing: 0.14em;
+        color: var(--muted);
+        text-transform: uppercase;
+      }
+      .prompt b { color: var(--accent); font-weight: 500; }
+
+      /* The role line is the longest at 22 monospace characters. At the
+         0.6em advance width of IBM Plex Mono, 76px keeps it on one row
+         inside the 1032px content box. */
+      .name,
+      .role {
+        font-size: 76px;
+        font-weight: 500;
+        line-height: 1.12;
+        letter-spacing: -0.01em;
+      }
+      .name { margin-top: auto; }
+      .role { color: var(--accent); }
+      .role s { color: var(--muted); text-decoration: none; }
+
+      .foot {
+        margin-top: auto;
+        padding-top: 34px;
+        border-top: 1px solid var(--rule);
+        display: flex;
+        gap: 56px;
+        font-size: 22px;
+        color: var(--ink-2);
+      }
+      .foot .k {
+        display: block;
+        font-size: 15px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 9px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <div class="prompt"><b>$</b> cadeloar.com</div>
+
+      <div class="name">Cade Loar.</div>
+      <div class="role"><s>/*</s> Product engineer <s>*/</s></div>
+
+      <div class="foot">
+        <div><span class="k">Based in</span>Phoenix, AZ</div>
+        <div><span class="k">Working on</span>Product @ Contatta</div>
+        <div><span class="k">Focus</span>Engineering · Product · Design</div>
+      </div>
+    </div>
+  </body>
+</html>

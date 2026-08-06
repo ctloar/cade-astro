@@ -1,0 +1,25 @@
+<!doctype html>
+<!--
+  Source for public/work/cookbooks.jpg — the Cookbooks project card.
+  Regenerate after editing:  npm run assets
+
+  Shared styling lives in card.css. Same phone treatment as casa-card.html:
+  the source mockups shipped with their own device bezel, so they were
+  cropped to the screen bounds first and reuse the .phone frame here — one
+  bezel, consistent with the other mobile card.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="card.css" />
+    <style>
+      /* three phones in a row, evenly spaced */
+      body { gap: 46px; }
+    </style>
+  </head>
+  <body>
+    <div class="phone"><img src="cookbooks/plan.jpg" alt="" /></div>
+    <div class="phone"><img src="cookbooks/shop.jpg" alt="" /></div>
+    <div class="phone"><img src="cookbooks/recipe.jpg" alt="" /></div>
+  </body>
+</html>

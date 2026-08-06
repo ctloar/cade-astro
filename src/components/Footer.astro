@@ -1,12 +1,18 @@
 ---
+// Stamped at build time, so a rebuild after any content change keeps these
+// honest without anyone having to remember to edit them.
+const now = new Date();
+const year = now.getFullYear();
+const updated = now.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+const updatedISO = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
 ---
 
 <footer class="footer">
   <div class="shell">
     <div class="big">Let's build.</div>
     <div class="footer-inner">
-      <div>© 2026 Cade Loar · Hand-coded, no analytics</div>
-      <div>Last updated · June 2026</div>
+      <div>© {year} Cade Loar · Hand-coded, no analytics</div>
+      <div>Last updated · <time datetime={updatedISO}>{updated}</time></div>
     </div>
   </div>
 </footer>

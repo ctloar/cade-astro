@@ -19,7 +19,7 @@ export const ESSAYS = [
     excerpt:
       "Working at a startup was the most fulfilling thing I could've done fresh out of college. I learned a ton about working in cross-functional teams and building features that drive value for customers.",
     body: `
-      <h3>Reflections on My Time at STAX AI</h3>
+      <h4>Reflections on My Time at STAX AI</h4>
       <p>Although my time at <strong>STAX AI</strong> was brief, I'm deeply grateful for every second of the journey. The past seven months as a software engineer there brought some of the most challenging yet rewarding experiences of my career so far.</p>
       <p>This role was my first full-time position after graduating college, and I couldn't have asked for a better place to start. Jumping into a startup environment gave me the chance to collaborate closely with product, design, and solutions teams, contributing to meaningful features and improvements from day one.</p>
       <p>One highlight was volunteering to help build a major feature that delivered significant value to our customers. What began as a chance to assist quickly grew into owning a large portion of the project. This experience taught me how to navigate the ups and downs of building technically complex features, integrating technologies like <strong>cloud micro-services, Docker containers, and Go APIs</strong> to create seamless front-end workflows.</p>
@@ -37,7 +37,7 @@ export const ESSAYS = [
     body: `
       <blockquote>"Happiness is the precursor to success, not merely the result..."</blockquote>
       <p>Just finished reading <em>The Happiness Advantage</em> by <strong>Shawn Achor</strong>, and it gave me a whole new perspective on success, motivation, and resilience. Here are a few insights that really stuck with me:</p>
-      <h3>Key Insights</h3>
+      <h4>Key Insights</h4>
       <ul>
         <li><strong>The Losada Line</strong>: Positivity isn't just feel-good fluff. There's a tipping point where teams and individuals actually perform better. Teams that strive for a ratio of positive to negative interactions higher than <strong>3:1</strong> produce their best work.</li>
         <li><strong>Social Investment</strong>: In times of stress or challenges, our instinct might be to retreat... but the happiest and most resilient people do the opposite. They lean into their relationships. Investing in social connections is one of the most powerful tools we have for performance and well-being.</li>
@@ -50,9 +50,68 @@ export const ESSAYS = [
   },
 ];
 
-export const PROJECTS = [
+/**
+ * A link that closes out a sentence — the prose supplies the lead-in and the
+ * template supplies the full stop, so it can never be dropped in mid-thought.
+ * Used for outside corroboration and context, which is a different job from
+ * the proof-of-work buttons in a project's action row.
+ */
+export type TrailingLink = { text: string; url: string };
+
+export type ProjectLink = {
+  type: string;
+  url: string;
+  /** Overrides the type's default label — needed when one project has
+      two links of the same kind. */
+  label?: string;
+};
+
+export type Project = {
+  id: string;
+  n: string;
+  name: string;
+  kind: string;
+  year: string;
+  role: string;
+  stack: string[];
+  blurb: string;
+  detail: string;
+  /**
+   * Card thumbnail, served from public/. Must be 16:10 — 810x506 keeps it
+   * crisp on retina at the current card width. Omit to fall back to the
+   * generated stripe placeholder.
+   */
+  image?: string;
+  /** Describes the image for screen readers. Required whenever image is set. */
+  imageAlt?: string;
+  /** Shown in the action row in place of links, for work with nothing
+      public to point at yet. */
+  status?: string;
+  /** Closes out the detail paragraph — crediting a sponsor, or pointing at
+      outside context. `detail` must read straight into it. */
+  detailLink?: TrailingLink;
+  links?: ProjectLink[];
+};
+
+export const PROJECTS: Project[] = [
   {
-    id: 'eyarc', n: '01', name: 'EYARC Experience',
+    id: 'cookbooks', n: '01', name: 'Cookbooks',
+    image: '/work/cookbooks.jpg',
+    imageAlt:
+      'Three Cookbooks app screens: a cookbook of weeknight recipes with a week builder, a consolidated ingredient list, and a recipe detail page.',
+    kind: 'Mobile — meal planning',
+    year: '2026',
+    role: 'Design & engineering',
+    status: 'In progress',
+    stack: ['React Native', 'Expo', 'TypeScript', 'Supabase', 'TanStack Query'],
+    blurb: 'A cookbook that plans your week — save recipes, pick what you are cooking, and get one shopping list instead of five.',
+    detail: 'Ingredient names and units are normalised so the same item across different recipes collapses into a single line, without ever converting across measurement systems. Grocery checkout is designed but not yet built.',
+  },
+  {
+    id: 'eyarc', n: '02', name: 'EYARC Experience',
+    image: '/work/eyarc.jpg',
+    imageAlt:
+      'The EYARC Experience assignment catalog in a browser, showing searchable accounting assignments tagged by skill.',
     kind: 'EdTech — LMS platform',
     year: '2024',
     role: 'Founding engineer',
@@ -62,10 +121,23 @@ export const PROJECTS = [
     links: [
       { type: 'site', url: 'https://experience.eyarc.site' },
       { type: 'article', url: 'https://marriott.byu.edu/stories/student-experiences/building-an-educational-platform-one-module-at-a-time' },
+      {
+        type: 'video',
+        label: 'Student demo',
+        url: 'https://eyarc-lab-static-files.s3.us-west-1.amazonaws.com/static/LOGOS%26MISC/StudentIntroductionVideo.mp4',
+      },
+      {
+        type: 'video',
+        label: 'Instructor demo',
+        url: 'https://eyarc-lab-static-files.s3.us-west-1.amazonaws.com/static/LOGOS%26MISC/InstructorIntroductionVideo.mp4',
+      },
     ],
   },
   {
-    id: 'casa', n: '02', name: 'CASA',
+    id: 'casa', n: '03', name: 'CASA',
+    image: '/work/casa.jpg',
+    imageAlt:
+      'Three CASA app screens: the listing feed, a map of Provo with housing and campus pins, and a property page showing tenant ratings.',
     kind: 'Mobile — consumer',
     year: '2024',
     role: 'Co-founder, engineer',
@@ -78,13 +150,20 @@ export const PROJECTS = [
     ],
   },
   {
-    id: 'mummy', n: '03', name: 'Mummy Excavation',
+    id: 'mummy', n: '04', name: 'Mummy Excavation',
+    image: '/work/mummy.jpg',
+    imageAlt:
+      'The Fag el-Gamous research site in a browser, introducing the Graeco-Roman necropolis and its publicly explorable burial data.',
     kind: 'Web — research tooling',
     year: '2023',
     role: 'Engineer',
     stack: ['C#', '.NET', 'Python', 'AWS Lambda', 'PostgreSQL', 'RBAC'],
     blurb: 'A user-friendly interface to manage the immense dataset of the Fag el-Gamous mummy excavation site.',
-    detail: 'An RBAC system lets admins assign roles and gate features. Researchers can run machine learning models to predict target variables of mummy burials.',
+    detail: 'An RBAC system lets admins assign roles and gate features. Researchers can run machine learning models to predict target variables of mummy burials. Built for the American Research Center in Egypt and its',
+    detailLink: {
+      text: 'Fag el-Gamous Excavation Project',
+      url: 'https://arce.org/project/fag-el-gamous-excavation-project/',
+    },
     links: [
       { type: 'github', url: 'https://github.com/brandonjacobs1/fag-el-gamous' },
       { type: 'youtube', url: 'https://youtu.be/OSjTVpi7zZc' },
@@ -92,7 +171,10 @@ export const PROJECTS = [
     ],
   },
   {
-    id: 'kidney', n: '04', name: 'Kidney2 Nutrient Tracker',
+    id: 'kidney', n: '05', name: 'Kidney2 Nutrient Tracker',
+    image: '/work/kidney.jpg',
+    imageAlt:
+      'The Kidney2 dashboard showing a daily food log, sodium warnings, a calorie goal and a macronutrient breakdown chart.',
     kind: 'Web — health',
     year: '2023',
     role: 'Engineer',
@@ -113,6 +195,7 @@ export const READING = {
     { t: 'Make Something Wonderful', a: 'Steve Jobs' },
   ],
   recent: [
+    { t: 'How Will You Measure Your Life?', a: 'Clayton M. Christensen' },
     { t: 'Shoe Dog', a: 'Phil Knight' },
     { t: 'The Happiness Advantage', a: 'Shawn Achor' },
     { t: 'The Count of Monte Cristo', a: 'Alexandre Dumas' },
@@ -120,7 +203,19 @@ export const READING = {
   ] as Array<{ t: string; a: string; rating?: number }>,
 };
 
-export const CV_DATA = [
+/** A plain string, or a claim that ends in a corroborating link. */
+export type CVNote = string | { text: string; link: TrailingLink };
+
+export type CVRow = {
+  period: string;
+  title: string;
+  org: string;
+  location?: string;
+  link?: string;
+  notes?: CVNote[];
+};
+
+export const CV_DATA: CVRow[] = [
   {
     period: 'Sep 2025 —',
     title: 'Product Engineer',
@@ -139,7 +234,17 @@ export const CV_DATA = [
     location: 'Scottsdale, AZ',
     link: 'https://stax.ai',
     notes: [
-      'Architected secure financial workflows and API integrations that automated complex regulatory requirements.',
+      {
+        // The MVP is the claim; the changelog only corroborates that it became
+        // a real product. Naming the ship year keeps the two separate — it
+        // went live a year after this role ended.
+        text: 'Built the MVP for Form 5500 filing automation, the workflow that shipped in 2026 as',
+        link: {
+          text: 'Government Filings',
+          url: 'https://feedback.stax.ai/changelog/file-form-5500s-without-leaving-staxai',
+        },
+      },
+      'Architected secure financial workflows and API integrations for retirement plan administration.',
     ],
   },
   {

@@ -2,12 +2,13 @@
 import { CV_DATA } from '../lib/content';
 ---
 
-<section id="cv" class="sec">
+<section id="experience" class="sec">
   <div class="shell">
     <div class="sec-head">
-      <div class="num">V.</div>
-      <h2 class="title">CV.</h2>
+      <div class="num">II.</div>
+      <h2 class="title">Experience.</h2>
     </div>
+
     <div class="sec-body">
       <div class="spacer"></div>
       <div>
@@ -26,15 +27,34 @@ import { CV_DATA } from '../lib/content';
               </div>
               {r.notes && (
                 <ul class="cv-notes">
-                  {r.notes.map(n => <li>{n}</li>)}
+                  {r.notes.map(n => {
+                    const note = typeof n === 'string' ? { text: n, link: undefined } : n;
+                    return (
+                      <li>
+                        {note.text}
+                        {note.link && (
+                          <>
+                            {' '}
+                            <a
+                              href={note.link.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                            >{note.link.text}</a>.
+                          </>
+                        )}
+                      </li>
+                    );
+                  })}
                 </ul>
               )}
             </div>
           </div>
         ))}
-        <a class="cv-download" href="/cv.pdf">
-          <span>Download PDF</span><span aria-hidden="true">↓</span>
-        </a>
+
+        <p class="cv-note">
+          A high-level overview of my work experience — an official resume is
+          available on request.
+        </p>
       </div>
     </div>
   </div>

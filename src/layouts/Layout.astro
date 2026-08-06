@@ -9,6 +9,11 @@ const {
   title = 'Cade Loar — Product Engineer',
   description = 'Cade Loar — product engineer exploring the intersection of business and technology.',
 } = Astro.props;
+
+// `site` is set in astro.config.mjs. Social crawlers reject relative URLs,
+// so both of these have to resolve to absolute.
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL('/og.png', Astro.site);
 ---
 
 <!doctype html>
@@ -18,7 +23,42 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+
+    <!-- icons -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!-- browser chrome matches the active theme -->
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F2EFE7" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0B0D11" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Cade Loar" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Cade Loar — product engineer. Phoenix, AZ. Product at Contatta."
+    />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta
+      name="twitter:image:alt"
+      content="Cade Loar — product engineer. Phoenix, AZ. Product at Contatta."
+    />
 
     <!-- IBM Plex Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -28,15 +68,19 @@ const {
       rel="stylesheet"
     />
 
-    <!-- Prevent dark-mode flash: read localStorage before first paint -->
+    <!-- Resolve the colour mode before first paint to avoid a flash. An
+         explicit choice wins; otherwise follow the operating system. -->
     <script is:inline>
       try {
-        const m = localStorage.getItem('color-mode');
-        if (m) document.documentElement.dataset.mode = m;
+        const stored = localStorage.getItem('color-mode');
+        document.documentElement.dataset.mode =
+          stored ||
+          (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
       } catch (_) {}
     </script>
   </head>
   <body>
+    <a class="skip-link" href="#main">Skip to content</a>
     <slot />
   </body>
 </html>

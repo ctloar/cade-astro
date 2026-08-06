@@ -1,0 +1,34 @@
+<!doctype html>
+<!--
+  Source for public/work/kidney.jpg — the Kidney2 Nutrient Tracker card.
+  Regenerate after editing:  npm run assets
+
+  Shared styling lives in card.css. This screenshot is nearly square, so
+  the window is narrower than the other web cards and the viewport clips
+  the page at 820px — keeping the food log, calorie goal and macronutrient
+  chart, which are the parts worth seeing at card size.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="card.css" />
+    <style>
+      .window { width: 1160px; }
+      .viewport { height: 820px; }
+    </style>
+  </head>
+  <body>
+    <div class="window">
+      <div class="chrome">
+        <span class="dot r"></span>
+        <span class="dot y"></span>
+        <span class="dot g"></span>
+        <span class="url">kidney2 · nutrient tracker</span>
+        <span class="spacer"></span>
+      </div>
+      <div class="viewport">
+        <img src="kidney/app.jpg" alt="" />
+      </div>
+    </div>
+  </body>
+</html>
