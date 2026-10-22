@@ -1,18 +1,24 @@
-export const TAGLINES = [
-  'exploring the intersection of business and technology.',
-  'a 0→1 builder, from design to production.',
-  'engineering, product, design, and AI workflows.',
-  'turning business goals into intuitive products.',
-];
+export const INTRO =
+  "Product engineer at Contatta in Phoenix. I build new products from the first sketch to production, and write about what I'm reading and learning.";
 
-export const ABOUT = [
-  "I'm a 0→1 builder who works where engineering, product, and design meet, turning business goals into intuitive, impactful products. With a Master's and Bachelor's in Information Systems Management from BYU, I pair technical depth with product strategy and UX.",
-  "Over three years I've shipped scalable, user-focused solutions across AWS and GCP and full-stack web and mobile, on teams from startups to enterprise. Along the way I've automated workflows that unlocked an estimated $1M in ARR, improved platform performance by 11–23%, and lifted user engagement 30% with AI-driven features.",
-  "I'm currently a Product Engineer at Contatta in the Greater Phoenix Area, using AI-assisted tools to move quickly from design to production. Let's connect if you're building products that put users first.",
-];
+export const ABOUT = {
+  lead: 'I work where engineering, product and design meet, turning business goals into products people find easy to use.',
+  body: "I have a master's and a bachelor's in Information Systems from BYU. Over the last few years I've shipped web and mobile products on AWS and GCP, at teams from startups to large organisations. Right now I'm a product engineer at Contatta, using AI-assisted tools to move quickly from design to production.",
+};
 
-export const ESSAYS = [
+export type Essay = {
+  slug: string;
+  title: string;
+  date: string;
+  read: string;
+  tags: string[];
+  excerpt: string;
+  body: string;
+};
+
+export const ESSAYS: Essay[] = [
   {
+    slug: 'experiences-at-stax',
     title: 'My Experiences at Stax',
     date: 'Aug 2025', read: '2 min',
     tags: ['software engineering', 'teamwork', 'career'],
@@ -29,6 +35,7 @@ export const ESSAYS = [
     `,
   },
   {
+    slug: 'the-happiness-advantage',
     title: 'The Happiness Advantage by Shawn Achor',
     date: 'Aug 2024', read: '2 min',
     tags: ['book review'],
@@ -75,6 +82,8 @@ export type Project = {
   role: string;
   stack: string[];
   blurb: string;
+  /** One line for the project list on the home page. */
+  summary: string;
   detail: string;
   /**
    * Card thumbnail, served from public/. Must be 16:10 — 810x506 keeps it
@@ -96,6 +105,7 @@ export type Project = {
 export const PROJECTS: Project[] = [
   {
     id: 'cookbooks', n: '01', name: 'Cookbooks',
+    summary: 'Turns the recipes you pick for the week into one shopping list.',
     image: '/work/cookbooks.jpg',
     imageAlt:
       'Three Cookbooks app screens: a cookbook of weeknight recipes with a week builder, a consolidated ingredient list, and a recipe detail page.',
@@ -109,6 +119,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 'eyarc', n: '02', name: 'EYARC Experience',
+    summary: 'Founding engineer on a learning platform for accounting students.',
     image: '/work/eyarc.jpg',
     imageAlt:
       'The EYARC Experience assignment catalog in a browser, showing searchable accounting assignments tagged by skill.',
@@ -135,6 +146,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 'casa', n: '03', name: 'CASA',
+    summary: 'An iOS app that helps students find housing through their friends.',
     image: '/work/casa.jpg',
     imageAlt:
       'Three CASA app screens: the listing feed, a map of Provo with housing and campus pins, and a property page showing tenant ratings.',
@@ -151,6 +163,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 'mummy', n: '04', name: 'Mummy Excavation',
+    summary: 'Research software for the Fag el-Gamous Excavation Project.',
     image: '/work/mummy.jpg',
     imageAlt:
       'The Fag el-Gamous research site in a browser, introducing the Graeco-Roman necropolis and its publicly explorable burial data.',
@@ -172,6 +185,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 'kidney', n: '05', name: 'Kidney2 Nutrient Tracker',
+    summary: 'Helps people with chronic kidney disease track what they eat.',
     image: '/work/kidney.jpg',
     imageAlt:
       'The Kidney2 dashboard showing a daily food log, sodium warnings, a calorie goal and a macronutrient breakdown chart.',

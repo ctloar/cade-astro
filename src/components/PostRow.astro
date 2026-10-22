@@ -1,0 +1,20 @@
+---
+import type { Essay } from '../lib/content';
+
+interface Props {
+  essay: Essay;
+  /** Show the excerpt and book tag under the title. */
+  detailed?: boolean;
+}
+const { essay, detailed = false } = Astro.props;
+const isBook = essay.tags.includes('book review');
+---
+
+<a href={`/writing/${essay.slug}`} class="row">
+  <span class="row-title">
+    {essay.title}
+    {detailed && isBook && <span class="tag">Book notes</span>}
+  </span>
+  <span class="row-meta">{essay.date}</span>
+  {detailed && <span class="row-desc">{essay.excerpt}</span>}
+</a>
