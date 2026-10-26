@@ -18,26 +18,9 @@ export type Essay = {
 
 export const ESSAYS: Essay[] = [
   {
-    slug: 'experiences-at-stax',
-    title: 'My Experiences at Stax',
-    date: 'Aug 2025', read: '2 min',
-    tags: ['software engineering', 'teamwork', 'career'],
-    excerpt:
-      "Working at a startup was the most fulfilling thing I could've done fresh out of college. I learned a ton about working in cross-functional teams and building features that drive value for customers.",
-    body: `
-      <h4>Reflections on My Time at STAX AI</h4>
-      <p>Although my time at <strong>STAX AI</strong> was brief, I'm deeply grateful for every second of the journey. The past seven months as a software engineer there brought some of the most challenging yet rewarding experiences of my career so far.</p>
-      <p>This role was my first full-time position after graduating college, and I couldn't have asked for a better place to start. Jumping into a startup environment gave me the chance to collaborate closely with product, design, and solutions teams, contributing to meaningful features and improvements from day one.</p>
-      <p>One highlight was volunteering to help build a major feature that delivered significant value to our customers. What began as a chance to assist quickly grew into owning a large portion of the project. This experience taught me how to navigate the ups and downs of building technically complex features, integrating technologies like <strong>cloud micro-services, Docker containers, and Go APIs</strong> to create seamless front-end workflows.</p>
-      <p>I also learned just as much from the mistakes I made as from the successes. These moments strengthened my skills not only in software engineering but also in <strong>communication, teamwork, and project management</strong>.</p>
-      <p>Above all, I'm thankful for the talented colleagues who supported, challenged, and inspired me. My time at STAX AI reinforced my belief in the power of collaboration, innovation, and user-focused design, and I'm excited to carry these lessons into the next chapter of my career.</p>
-      <p><em>Big things coming soon...</em></p>
-    `,
-  },
-  {
     slug: 'the-happiness-advantage',
     title: 'The Happiness Advantage by Shawn Achor',
-    date: 'Aug 2024', read: '2 min',
+    date: 'Sep 2025', read: '2 min',
     tags: ['book review'],
     excerpt:
       'Just finished reading The Happiness Advantage by Shawn Achor, and it gave me a whole new perspective on success, motivation, and resilience. This article shares a few insights that really stuck with me.',
@@ -53,6 +36,23 @@ export const ESSAYS: Essay[] = [
       <p>Many of us fall into the trap of thinking that we'll be happy when we get that next promotion, or graduate college, or a number of other reasons. But the truth is, happiness leads to success, not the other way around. This book helped me realize that the most productive and beneficial course of action I can take is to be proactive in seeking out happiness.</p>
       <p>Choosing happiness now is actually an advantage... hence the title of the book. Happiness has been proven to make us more sharp, productive, and successful. The book provides several ideas for infusing everyday life with happiness.</p>
       <p>For anyone looking for their next read, I highly recommend this one!</p>
+    `,
+  },
+  {
+    slug: 'experiences-at-stax',
+    title: 'My Experiences at Stax',
+    date: 'Aug 2025', read: '2 min',
+    tags: ['software engineering', 'teamwork', 'career'],
+    excerpt:
+      "Working at a startup was the most fulfilling thing I could've done fresh out of college. I learned a ton about working in cross-functional teams and building features that drive value for customers.",
+    body: `
+      <h4>Reflections on My Time at STAX AI</h4>
+      <p>Although my time at <strong>STAX AI</strong> was brief, I'm deeply grateful for every second of the journey. The past seven months as a software engineer there brought some of the most challenging yet rewarding experiences of my career so far.</p>
+      <p>This role was my first full-time position after graduating college, and I couldn't have asked for a better place to start. Jumping into a startup environment gave me the chance to collaborate closely with product, design, and solutions teams, contributing to meaningful features and improvements from day one.</p>
+      <p>One highlight was volunteering to help build a major feature that delivered significant value to our customers. What began as a chance to assist quickly grew into owning a large portion of the project. This experience taught me how to navigate the ups and downs of building technically complex features, integrating technologies like <strong>cloud micro-services, Docker containers, and Go APIs</strong> to create seamless front-end workflows.</p>
+      <p>I also learned just as much from the mistakes I made as from the successes. These moments strengthened my skills not only in software engineering but also in <strong>communication, teamwork, and project management</strong>.</p>
+      <p>Above all, I'm thankful for the talented colleagues who supported, challenged, and inspired me. My time at STAX AI reinforced my belief in the power of collaboration, innovation, and user-focused design, and I'm excited to carry these lessons into the next chapter of my career.</p>
+      <p><em>Big things coming soon...</em></p>
     `,
   },
 ];
@@ -205,10 +205,11 @@ export const PROJECTS: Project[] = [
 
 export const READING = {
   now: [
-    { t: '1776', a: 'David McCullough' },
+    { t: 'How to Win Friends and Influence People', a: 'Dale Carnegie' },
     { t: 'Make Something Wonderful', a: 'Steve Jobs' },
   ],
   recent: [
+    { t: '1776', a: 'David McCullough' },
     { t: 'How Will You Measure Your Life?', a: 'Clayton M. Christensen' },
     { t: 'Shoe Dog', a: 'Phil Knight' },
     { t: 'The Happiness Advantage', a: 'Shawn Achor' },
@@ -292,15 +293,6 @@ export const CV_DATA: CVRow[] = [
     notes: [
       'Built group and content-sharing features for 54,000+ users (Angular, AWS).',
       'Led a chatbot prompt generator that boosted engagement 30%.',
-    ],
-  },
-  {
-    period: 'Jan 2022 — Aug 2022',
-    title: 'Product Engineer',
-    org: 'invent.me',
-    location: 'Provo, UT',
-    notes: [
-      'Designed and prototyped an app pitched to the CEO of Angel Studios to seek project funding.',
     ],
   },
   {
