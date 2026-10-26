@@ -1,0 +1,51 @@
+---
+import Layout  from '../../layouts/Layout.astro';
+import PostRow from '../../components/PostRow.astro';
+import { ESSAYS, READING } from '../../lib/content';
+
+export const prerender = true;
+
+// Finished books that have a post link straight to it.
+const notesFor = (title: string) => ESSAYS.find(e => e.title.startsWith(title));
+---
+
+<Layout title="Writing — Cade Loar" current="writing">
+  <section class="intro">
+    <h1>Writing and reading</h1>
+    <p class="lead muted">Notes on what I'm building and what I'm reading.</p>
+  </section>
+
+  <section class="section" aria-labelledby="posts-h">
+    <div class="section-head"><h2 id="posts-h">Posts</h2></div>
+    <div class="rows">
+      {ESSAYS.map(e => <PostRow essay={e} detailed />)}
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="now-h">
+    <div class="section-head"><h2 id="now-h">Reading now</h2></div>
+    <div>
+      {READING.now.map(b => (
+        <div class="list-item compact split"><cite>{b.t}</cite><span>{b.a}</span></div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="done-h">
+    <div class="section-head"><h2 id="done-h">Recently finished</h2></div>
+    <div>
+      {READING.recent.map(b => {
+        const post = notesFor(b.t);
+        return (
+          <div class="list-item compact split">
+            <span>
+              <cite>{b.t}</cite>
+              {post && <> <a href={`/writing/${post.slug}`} class="muted" style="font-size: 14px">· My notes</a></>}
+            </span>
+            <span>{b.a}</span>
+          </div>
+        );
+      })}
+    </div>
+  </section>
+</Layout>

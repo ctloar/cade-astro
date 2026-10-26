@@ -1,36 +1,26 @@
-export const TAGLINES = [
-  'exploring the intersection of business and technology.',
-  'a 0→1 builder, from design to production.',
-  'engineering, product, design, and AI workflows.',
-  'turning business goals into intuitive products.',
-];
+export const INTRO =
+  "Product engineer at Contatta in Phoenix. I build new products from the first sketch to production, and write about what I'm reading and learning.";
 
-export const ABOUT = [
-  "I'm a 0→1 builder who works where engineering, product, and design meet, turning business goals into intuitive, impactful products. With a Master's and Bachelor's in Information Systems Management from BYU, I pair technical depth with product strategy and UX.",
-  "Over three years I've shipped scalable, user-focused solutions across AWS and GCP and full-stack web and mobile, on teams from startups to enterprise. Along the way I've automated workflows that unlocked an estimated $1M in ARR, improved platform performance by 11–23%, and lifted user engagement 30% with AI-driven features.",
-  "I'm currently a Product Engineer at Contatta in the Greater Phoenix Area, using AI-assisted tools to move quickly from design to production. Let's connect if you're building products that put users first.",
-];
+export const ABOUT = {
+  lead: 'I work where engineering, product and design meet, turning business goals into products people find easy to use.',
+  body: "I have a master's and a bachelor's in Information Systems from BYU. Over the last few years I've shipped web and mobile products on AWS and GCP, at teams from startups to large organisations. Right now I'm a product engineer at Contatta, using AI-assisted tools to move quickly from design to production.",
+};
 
-export const ESSAYS = [
+export type Essay = {
+  slug: string;
+  title: string;
+  date: string;
+  read: string;
+  tags: string[];
+  excerpt: string;
+  body: string;
+};
+
+export const ESSAYS: Essay[] = [
   {
-    title: 'My Experiences at Stax',
-    date: 'Aug 2025', read: '2 min',
-    tags: ['software engineering', 'teamwork', 'career'],
-    excerpt:
-      "Working at a startup was the most fulfilling thing I could've done fresh out of college. I learned a ton about working in cross-functional teams and building features that drive value for customers.",
-    body: `
-      <h4>Reflections on My Time at STAX AI</h4>
-      <p>Although my time at <strong>STAX AI</strong> was brief, I'm deeply grateful for every second of the journey. The past seven months as a software engineer there brought some of the most challenging yet rewarding experiences of my career so far.</p>
-      <p>This role was my first full-time position after graduating college, and I couldn't have asked for a better place to start. Jumping into a startup environment gave me the chance to collaborate closely with product, design, and solutions teams, contributing to meaningful features and improvements from day one.</p>
-      <p>One highlight was volunteering to help build a major feature that delivered significant value to our customers. What began as a chance to assist quickly grew into owning a large portion of the project. This experience taught me how to navigate the ups and downs of building technically complex features, integrating technologies like <strong>cloud micro-services, Docker containers, and Go APIs</strong> to create seamless front-end workflows.</p>
-      <p>I also learned just as much from the mistakes I made as from the successes. These moments strengthened my skills not only in software engineering but also in <strong>communication, teamwork, and project management</strong>.</p>
-      <p>Above all, I'm thankful for the talented colleagues who supported, challenged, and inspired me. My time at STAX AI reinforced my belief in the power of collaboration, innovation, and user-focused design, and I'm excited to carry these lessons into the next chapter of my career.</p>
-      <p><em>Big things coming soon...</em></p>
-    `,
-  },
-  {
+    slug: 'the-happiness-advantage',
     title: 'The Happiness Advantage by Shawn Achor',
-    date: 'Aug 2024', read: '2 min',
+    date: 'Sep 2025', read: '2 min',
     tags: ['book review'],
     excerpt:
       'Just finished reading The Happiness Advantage by Shawn Achor, and it gave me a whole new perspective on success, motivation, and resilience. This article shares a few insights that really stuck with me.',
@@ -46,6 +36,23 @@ export const ESSAYS = [
       <p>Many of us fall into the trap of thinking that we'll be happy when we get that next promotion, or graduate college, or a number of other reasons. But the truth is, happiness leads to success, not the other way around. This book helped me realize that the most productive and beneficial course of action I can take is to be proactive in seeking out happiness.</p>
       <p>Choosing happiness now is actually an advantage... hence the title of the book. Happiness has been proven to make us more sharp, productive, and successful. The book provides several ideas for infusing everyday life with happiness.</p>
       <p>For anyone looking for their next read, I highly recommend this one!</p>
+    `,
+  },
+  {
+    slug: 'experiences-at-stax',
+    title: 'My Experiences at Stax',
+    date: 'Aug 2025', read: '2 min',
+    tags: ['software engineering', 'teamwork', 'career'],
+    excerpt:
+      "Working at a startup was the most fulfilling thing I could've done fresh out of college. I learned a ton about working in cross-functional teams and building features that drive value for customers.",
+    body: `
+      <h4>Reflections on My Time at STAX AI</h4>
+      <p>Although my time at <strong>STAX AI</strong> was brief, I'm deeply grateful for every second of the journey. The past seven months as a software engineer there brought some of the most challenging yet rewarding experiences of my career so far.</p>
+      <p>This role was my first full-time position after graduating college, and I couldn't have asked for a better place to start. Jumping into a startup environment gave me the chance to collaborate closely with product, design, and solutions teams, contributing to meaningful features and improvements from day one.</p>
+      <p>One highlight was volunteering to help build a major feature that delivered significant value to our customers. What began as a chance to assist quickly grew into owning a large portion of the project. This experience taught me how to navigate the ups and downs of building technically complex features, integrating technologies like <strong>cloud micro-services, Docker containers, and Go APIs</strong> to create seamless front-end workflows.</p>
+      <p>I also learned just as much from the mistakes I made as from the successes. These moments strengthened my skills not only in software engineering but also in <strong>communication, teamwork, and project management</strong>.</p>
+      <p>Above all, I'm thankful for the talented colleagues who supported, challenged, and inspired me. My time at STAX AI reinforced my belief in the power of collaboration, innovation, and user-focused design, and I'm excited to carry these lessons into the next chapter of my career.</p>
+      <p><em>Big things coming soon...</em></p>
     `,
   },
 ];
@@ -75,6 +82,8 @@ export type Project = {
   role: string;
   stack: string[];
   blurb: string;
+  /** One line for the project list on the home page. */
+  summary: string;
   detail: string;
   /**
    * Card thumbnail, served from public/. Must be 16:10 — 810x506 keeps it
@@ -96,6 +105,7 @@ export type Project = {
 export const PROJECTS: Project[] = [
   {
     id: 'cookbooks', n: '01', name: 'Cookbooks',
+    summary: 'Turns the recipes you pick for the week into one shopping list.',
     image: '/work/cookbooks.jpg',
     imageAlt:
       'Three Cookbooks app screens: a cookbook of weeknight recipes with a week builder, a consolidated ingredient list, and a recipe detail page.',
@@ -109,6 +119,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 'eyarc', n: '02', name: 'EYARC Experience',
+    summary: 'Founding engineer on a learning platform for accounting students.',
     image: '/work/eyarc.jpg',
     imageAlt:
       'The EYARC Experience assignment catalog in a browser, showing searchable accounting assignments tagged by skill.',
@@ -135,6 +146,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 'casa', n: '03', name: 'CASA',
+    summary: 'An iOS app that helps students find housing through their friends.',
     image: '/work/casa.jpg',
     imageAlt:
       'Three CASA app screens: the listing feed, a map of Provo with housing and campus pins, and a property page showing tenant ratings.',
@@ -151,6 +163,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 'mummy', n: '04', name: 'Mummy Excavation',
+    summary: 'Research software for the Fag el-Gamous Excavation Project.',
     image: '/work/mummy.jpg',
     imageAlt:
       'The Fag el-Gamous research site in a browser, introducing the Graeco-Roman necropolis and its publicly explorable burial data.',
@@ -172,6 +185,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 'kidney', n: '05', name: 'Kidney2 Nutrient Tracker',
+    summary: 'Helps people with chronic kidney disease track what they eat.',
     image: '/work/kidney.jpg',
     imageAlt:
       'The Kidney2 dashboard showing a daily food log, sodium warnings, a calorie goal and a macronutrient breakdown chart.',
@@ -191,10 +205,11 @@ export const PROJECTS: Project[] = [
 
 export const READING = {
   now: [
-    { t: '1776', a: 'David McCullough' },
+    { t: 'How to Win Friends and Influence People', a: 'Dale Carnegie' },
     { t: 'Make Something Wonderful', a: 'Steve Jobs' },
   ],
   recent: [
+    { t: '1776', a: 'David McCullough' },
     { t: 'How Will You Measure Your Life?', a: 'Clayton M. Christensen' },
     { t: 'Shoe Dog', a: 'Phil Knight' },
     { t: 'The Happiness Advantage', a: 'Shawn Achor' },
@@ -278,15 +293,6 @@ export const CV_DATA: CVRow[] = [
     notes: [
       'Built group and content-sharing features for 54,000+ users (Angular, AWS).',
       'Led a chatbot prompt generator that boosted engagement 30%.',
-    ],
-  },
-  {
-    period: 'Jan 2022 — Aug 2022',
-    title: 'Product Engineer',
-    org: 'invent.me',
-    location: 'Provo, UT',
-    notes: [
-      'Designed and prototyped an app pitched to the CEO of Angel Studios to seek project funding.',
     ],
   },
   {

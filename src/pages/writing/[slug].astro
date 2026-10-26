@@ -1,0 +1,23 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { ESSAYS, type Essay } from '../../lib/content';
+
+export const prerender = true;
+
+export function getStaticPaths() {
+  return ESSAYS.map(essay => ({ params: { slug: essay.slug }, props: { essay } }));
+}
+
+const { essay } = Astro.props as { essay: Essay };
+---
+
+<Layout title={`${essay.title} — Cade Loar`} description={essay.excerpt} current="writing">
+  <a href="/writing" class="back">← Writing</a>
+  <article>
+    <header class="article-head">
+      <h1>{essay.title}</h1>
+      <p class="meta">{essay.date} · {essay.read} read</p>
+    </header>
+    <div class="prose" set:html={essay.body} />
+  </article>
+</Layout>

@@ -1,0 +1,53 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { PROJECTS, type Project } from '../../lib/content';
+
+export const prerender = true;
+
+export function getStaticPaths() {
+  return PROJECTS.map(project => ({ params: { id: project.id }, props: { project } }));
+}
+
+const { project: p } = Astro.props as { project: Project };
+
+const LINK_LABELS: Record<string, string> = {
+  github: 'Code on GitHub', youtube: 'Demo video', article: 'Article',
+  pdf: 'Project write-up (PDF)', site: 'Visit the site', post: 'Launch post', video: 'Video',
+};
+---
+
+<Layout title={`${p.name} — Cade Loar`} description={p.blurb} current="home">
+  <a href="/" class="back">← Projects</a>
+  <article>
+    <header class="article-head">
+      <h1>{p.name}</h1>
+      <p class="meta">{p.kind} · {p.year}{p.status && ` · ${p.status}`}</p>
+    </header>
+
+    {p.image && (
+      <img class="shot" src={p.image} alt={p.imageAlt ?? `${p.name} screenshots`}
+           width="810" height="506" decoding="async" />
+    )}
+
+    <div class="prose">
+      <p>{p.blurb}</p>
+      <p>
+        {p.detail}
+        {p.detailLink && <> <a href={p.detailLink.url} target="_blank" rel="noopener noreferrer">{p.detailLink.text}</a>.</>}
+      </p>
+    </div>
+
+    <div class="facts">
+      <div class="list-item compact split"><span>Role</span><span>{p.role}</span></div>
+      <div class="list-item compact split"><span>Built with</span><span>{p.stack.join(', ')}</span></div>
+    </div>
+
+    {p.links && p.links.length > 0 && (
+      <ul class="link-list">
+        {p.links.map(l => (
+          <li><a href={l.url} target="_blank" rel="noopener noreferrer">{l.label ?? LINK_LABELS[l.type] ?? l.type} ↗</a></li>
+        ))}
+      </ul>
+    )}
+  </article>
+</Layout>

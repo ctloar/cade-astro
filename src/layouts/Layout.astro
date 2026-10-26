@@ -1,13 +1,18 @@
 ---
 import '../styles/global.css';
 
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
 interface Props {
   title?: string;
   description?: string;
+  current?: 'home' | 'about' | 'writing';
 }
 const {
   title = 'Cade Loar — Product Engineer',
   description = 'Cade Loar — product engineer exploring the intersection of business and technology.',
+  current,
 } = Astro.props;
 
 // `site` is set in astro.config.mjs. Social crawlers reject relative URLs,
@@ -31,8 +36,8 @@ const ogImage = new URL('/og.png', Astro.site);
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
     <!-- browser chrome matches the active theme -->
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F2EFE7" />
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0B0D11" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FFFFFF" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0F1012" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
@@ -60,11 +65,11 @@ const ogImage = new URL('/og.png', Astro.site);
       content="Cade Loar — product engineer. Phoenix, AZ. Product at Contatta."
     />
 
-    <!-- IBM Plex Mono -->
+    <!-- Geist -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
 
@@ -81,6 +86,12 @@ const ogImage = new URL('/og.png', Astro.site);
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <slot />
+    <div class="wrap">
+      <Header current={current} />
+      <main id="main">
+        <slot />
+      </main>
+      <Footer />
+    </div>
   </body>
 </html>
