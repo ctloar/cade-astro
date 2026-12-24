@@ -1,9 +1,19 @@
 ---
 import Layout  from '../layouts/Layout.astro';
 import PostRow from '../components/PostRow.astro';
-import { INTRO, PROJECTS, ESSAYS } from '../lib/content';
+import { INTRO, CV_DATA, ESSAYS } from '../lib/content';
 
 export const prerender = true;
+
+// Degrees are covered on the About page, so only jobs are listed.
+const jobs = CV_DATA.filter(r => !/^(M|B)\.S\./.test(r.title));
+
+/** "Jan 2025 — Jul 2025" → "2025"; "Sep 2025 —" → "2025 – now". */
+function years(period: string) {
+  const [start, end] = period.split('—').map(s => s.trim().match(/\d{4}/)?.[0]);
+  if (!end) return `${start} – now`;
+  return start === end ? start : `${start} – ${end}`;
+}
 ---
 
 <Layout current="home">
@@ -12,19 +22,29 @@ export const prerender = true;
     <p class="lead muted">{INTRO}</p>
   </section>
 
-  <section class="section" aria-labelledby="projects-h">
-    <div class="section-head"><h2 id="projects-h">Projects</h2></div>
-    <div class="rows">
-      {PROJECTS.map(p => (
-        <a href={`/projects/${p.id}`} class="row">
-          <span class="row-title">
-            {p.name}
-            {p.status && <span class="tag">{p.status}</span>}
-          </span>
-          <span class="row-meta">{p.year}</span>
-          <span class="row-desc">{p.summary}</span>
-        </a>
-      ))}
+  <section class="section" aria-labelledby="exp-h">
+    <div class="section-head"><h2 id="exp-h">Experience</h2></div>
+    <div>
+      {jobs.map(r => {
+        // A note that ends in a link backs up a specific claim worth keeping.
+        const linked = r.notes?.find(n => typeof n !== 'string');
+        return (
+          <div class="list-item exp">
+            <span class="exp-org">
+              {r.link ? <a href={r.link} target="_blank" rel="noopener noreferrer">{r.org}</a> : r.org}
+            </span>
+            <span class="exp-period">{years(r.period)}</span>
+            <span class="exp-role">
+              {linked && typeof linked !== 'string' ? (
+                <>
+                  {`${r.title}. ${linked.text} `}
+                  <a class="inline" href={linked.link.url} target="_blank" rel="noopener noreferrer">{linked.link.text}</a>.
+                </>
+              ) : r.title}
+            </span>
+          </div>
+        );
+      })}
     </div>
   </section>
 
