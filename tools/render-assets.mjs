@@ -6,6 +6,7 @@
 //
 // Produces:
 //   public/og.png              1200x630  share card      <- tools/og-card.html
+//   public/work/loarbudget.jpg 1620x1012  project card   <- tools/loarbudget-card.html
 //   public/work/cookbooks.jpg 1620x1012  project card    <- tools/cookbooks-card.html
 //   public/work/casa.jpg      1620x1012  project card    <- tools/casa-card.html
 //   public/work/eyarc.jpg     1620x1012  project card    <- tools/eyarc-card.html
@@ -151,7 +152,7 @@ shoot(resolve(root, 'tools/og-card.html'), pub('og.png'), 1200, 630);
 
 // 2. Project card thumbnails (16:10, rendered at 2x)
 mkdirSync(pub('work'), { recursive: true });
-for (const id of ['cookbooks', 'casa', 'eyarc', 'mummy', 'kidney']) {
+for (const id of ['loarbudget', 'cookbooks', 'casa', 'eyarc', 'mummy', 'kidney']) {
   shoot(resolve(root, `tools/${id}-card.html`), pub(`work/${id}.png`), 1620, 1012);
   toJpeg(pub(`work/${id}.png`), pub(`work/${id}.jpg`), 80);
 }

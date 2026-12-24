@@ -104,7 +104,20 @@ export type Project = {
 
 export const PROJECTS: Project[] = [
   {
-    id: 'cookbooks', n: '01', name: 'Cookbooks',
+    id: 'loarbudget', n: '01', name: 'LoarBudget',
+    summary: 'An iOS app for tracking spending, income and savings goals as a household.',
+    image: '/work/loarbudget.jpg',
+    imageAlt:
+      'Three LoarBudget app screens: monthly spending by category, the transactions in one category, and income received against what is expected, with last month\'s leftover.',
+    kind: 'Mobile — personal finance',
+    year: '2026',
+    role: 'Design & engineering',
+    stack: ['SwiftUI', 'Swift', 'Supabase', 'PostgreSQL', 'TypeScript', 'Plaid'],
+    blurb: 'A budgeting app for two people sharing one budget. It connects to your banks, sorts spending into categories, and shows whether the month is on pace.',
+    detail: 'Transactions sync through Plaid, and only high-confidence categories are applied automatically; the rest wait for review. When a month ends with money left over, the app offers to put it toward a savings goal. I built it for my own household, so the screens here use sample data.',
+  },
+  {
+    id: 'cookbooks', n: '02', name: 'Cookbooks',
     summary: 'Turns the recipes you pick for the week into one shopping list.',
     image: '/work/cookbooks.jpg',
     imageAlt:
@@ -118,7 +131,7 @@ export const PROJECTS: Project[] = [
     detail: 'Ingredient names and units are normalised so the same item across different recipes collapses into a single line, without ever converting across measurement systems. Grocery checkout is designed but not yet built.',
   },
   {
-    id: 'eyarc', n: '02', name: 'EYARC Experience',
+    id: 'eyarc', n: '03', name: 'EYARC Experience',
     summary: 'Founding engineer on a learning platform for accounting students.',
     image: '/work/eyarc.jpg',
     imageAlt:
@@ -145,7 +158,7 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
-    id: 'casa', n: '03', name: 'CASA',
+    id: 'casa', n: '04', name: 'CASA',
     summary: 'An iOS app that helps students find housing through their friends.',
     image: '/work/casa.jpg',
     imageAlt:
@@ -162,7 +175,7 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
-    id: 'mummy', n: '04', name: 'Mummy Excavation',
+    id: 'mummy', n: '05', name: 'Mummy Excavation',
     summary: 'Research software for the Fag el-Gamous Excavation Project.',
     image: '/work/mummy.jpg',
     imageAlt:
@@ -184,7 +197,7 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
-    id: 'kidney', n: '05', name: 'Kidney2 Nutrient Tracker',
+    id: 'kidney', n: '06', name: 'Kidney2 Nutrient Tracker',
     summary: 'Helps people with chronic kidney disease track what they eat.',
     image: '/work/kidney.jpg',
     imageAlt:
